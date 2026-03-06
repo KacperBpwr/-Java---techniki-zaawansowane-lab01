@@ -138,12 +138,12 @@ public class MainController {
         try {
             if (Verify.verify(path,path1)){
                 checkCorrectnessActiveResult.setText("Success");
-                PauseTransition pauseTransition = new PauseTransition(Duration.seconds(5));
-                pauseTransition.setOnFinished(event -> checkCorrectnessActiveResult.setText(""));
-                pauseTransition.play();
-            }
+            }else checkCorrectnessActiveResult.setText("Failed");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        PauseTransition pauseTransition = new PauseTransition(Duration.seconds(5));
+        pauseTransition.setOnFinished(event -> checkCorrectnessActiveResult.setText(""));
+        pauseTransition.play();
     }
 }

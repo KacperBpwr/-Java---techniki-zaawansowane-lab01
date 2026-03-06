@@ -31,7 +31,7 @@ public class Hash {
         }
 
         if (count != 0) {
-            String suffix = count + ".sha256";
+            String suffix = ".sha256x" + count;
             Path file = Paths.get(path + suffix);
             Files.writeString(file, hash);
         } else {
