@@ -12,7 +12,12 @@ Projekt wykorzystuje system modułów Java (JPMS, od JDK 9).
 Składa się z modułu bibliotecznego oraz modułu aplikacji.  
 Minimalne środowisko uruchomieniowe zostało przygotowane przy użyciu `jlink`.
 
-Aplikację można uruchomić z linii komend przy użyciu wygenerowanego runtime (bez instalacji systemowego JDK).
+>Linkowanie aplikacji można wykonać za pomocą następującej komendy:  
+>     `jlink --module-path "%JAVA_HOME%/jmods;mods" --add-modules archiveApp --output runtime`
+
+>Aplikację można uruchomić z linii komend przy użyciu wygenerowanego runtime.  
+>Komenda uruchamiająca runtime:
+>    `runtime/bin/java --module-path mods --module archiveApp/pl.edu.pwr.archive.app.App`
 
 ---
 
@@ -21,8 +26,7 @@ Aplikację można uruchomić z linii komend przy użyciu wygenerowanego runtime 
 ### 1. Archiwizacja ZIP
 
 - Obsługa pojedynczych plików
-- Obsługa katalogów (rekurencyjnie)
-- Możliwość archiwizacji wielu elementów do jednego archiwum
+- Obsługa katalogów
 - Wynikiem operacji jest plik `.zip`
 
 ---
@@ -42,22 +46,13 @@ Przykład:
 
 ---
 
-Przykładowa zawartość pliku `.sha256`:
-
-- <hash_hex> archiwum.zip
-
-
----
-
 ### 3. Weryfikacja integralności
 
 - Porównanie wyliczonego skrótu z podaną wartością
 - Możliwość weryfikacji względem pliku `.sha256`
 - Obsługa wielu plików
 - Wynik:
-    - `OK` – zgodność
-    - `ERROR` – brak zgodności
+  - `OK` – zgodność
+  - `ERROR` – brak zgodności
 
 ---
-
-

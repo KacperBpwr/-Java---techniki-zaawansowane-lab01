@@ -9,6 +9,7 @@ target/
 *.iws
 *.iml
 *.ipr
+**/runtime
 
 ### Eclipse ###
 .apt_generated
