@@ -80,13 +80,13 @@ public class MainController {
     }
 
     @FXML
-    private void selectHashFile(){
-        chooseFile(generateHashTextField);
+    private void selectDir(){
+        chooseDir(archiveTextField);
     }
 
     @FXML
-    private void selectDir(){
-        chooseDir(archiveTextField);
+    private void selectHashFile(){
+        chooseFile(generateHashTextField);
     }
 
     @FXML
