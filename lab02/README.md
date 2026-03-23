@@ -61,7 +61,7 @@ Każdy plik CSV zawiera dane w następującym formacie:
 ```
 # imie1, imie2, ...; nazwisko; nazwisko rodowe; data urodzenia
 Jan, Adam; Nowak; Nowak; 20-01-2009
-Anna; Kowalska; Kowalska; 05-03-2010
+Anna, ; Kowalska; 05-03-2010
 ...
 ```
 
@@ -87,11 +87,6 @@ Panel po lewej stronie umożliwia:
 - przeglądanie katalogów z miesiącami
 - wybór pliku z danymi
 
-Najczęściej implementowany jako:
-
-- `JTree`
-- `JList`
-- lub eksplorator plików
 
 ## Panel podglądu
 
@@ -205,6 +200,17 @@ Opcje te wpływają na sposób zmniejszania sterty przez JVM.
 ---
 
 # Wnioski
+
+## -Xms32m -Xmx64m -XX:+UseG1GC
+
+### obserwacje 
+
+100% hit przy ponownym odczytaniu wszystkich plików w krótkim odstępnie czasu,  
+po odczekaniu chwili wszystkie pliki oznaczone jako MISS
+
+### wnioski
+GB musi działać dynamicznie, obserwując i analizując reuse na bazie czasu ostatniego dostępu.
+
 
 
 ---

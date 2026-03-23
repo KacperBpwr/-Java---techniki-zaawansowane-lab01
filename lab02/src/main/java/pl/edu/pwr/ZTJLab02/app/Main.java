@@ -25,7 +25,6 @@ public class Main extends Application {
     }
 }
 
-// rozbić na moduły !
-// ma być otwarte na rozszerzenie zamknięte na modyfikacje w kontekście rozszerzania algorytmów. tylko jak? czy tak może być?
+// ma być otwarte na rozszerzenie zamknięte na modyfikacje w kontekście rozszerzania algorytmów. tylko jak?
 // czy można zrobić full automatic DI pod względem wyboru SOurce?
 
