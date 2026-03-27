@@ -1,11 +1,10 @@
 package pl.edu.pwr.ZTJLab02.controller.ui;
 
-import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import pl.edu.pwr.ZTJLab02.model.service.FileScanner;
-import pl.edu.pwr.ZTJLab02.model.service.FileService;
+import pl.edu.pwr.ZTJLab02.controller.core.FileController;
 import pl.edu.pwr.ZTJLab02.model.service.Result;
 import pl.edu.pwr.ZTJLab02.strategy.fileType.FileType;
 import pl.edu.pwr.ZTJLab02.strategy.loader.CsvLoader;
@@ -40,7 +39,7 @@ public class UIController {
     @FXML
     public Label sourceLabel;
 
-    private final FileService fileService = new FileService();
+    private final FileController fileController = new FileController();
 
     private final Map<FileType, FileLoader> loaders = Map.of(
             FileType.CSV, new CsvLoader(),
@@ -58,7 +57,7 @@ public class UIController {
     );
 
     private void setStrategy(FileType type) {
-        fileService.setStrategy(
+        fileController.setStrategy(
                 loaders.get(type),
                 processors.get(type),
                 renderers.get(type)
@@ -114,7 +113,7 @@ public class UIController {
 
     private void loadFile(Path path) {
         try {
-            Result result = fileService.load(path);
+            Result result = fileController.load(path);
 
             previewArea.setText(result.preview);
             mostCommonNameLabel.setText(result.stats.mostCommonName());

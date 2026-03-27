@@ -1,20 +1,35 @@
 package pl.edu.pwr.ZTJLab02.controller.core;
 
+import pl.edu.pwr.ZTJLab02.model.service.CachedResults;
 import pl.edu.pwr.ZTJLab02.model.service.FileCache;
+import pl.edu.pwr.ZTJLab02.model.service.Result;
 import pl.edu.pwr.ZTJLab02.strategy.loader.FileLoader;
 import pl.edu.pwr.ZTJLab02.strategy.processor.DataProcessingAlgorithm;
 import pl.edu.pwr.ZTJLab02.strategy.render.PreviewRenderer;
 
-public class FileController {
-    private final FileLoader loader;
-    private final DataProcessingAlgorithm algorithm;
-    private final PreviewRenderer renderer;
-    private final FileCache cache;
+import java.io.IOException;
+import java.nio.file.Path;
 
-    public FileController(FileLoader loader, DataProcessingAlgorithm algorithm, PreviewRenderer renderer, FileCache cache) {
+public class FileController {
+    private final FileCache cache = new FileCache();
+
+    private FileLoader loader;
+    private DataProcessingAlgorithm processor;
+    private PreviewRenderer renderer;
+
+    public void setStrategy(FileLoader loader,
+                            DataProcessingAlgorithm processor,
+                            PreviewRenderer renderer) {
         this.loader = loader;
-        this.algorithm = algorithm;
+        this.processor = processor;
         this.renderer = renderer;
-        this.cache = cache;
+    }
+
+    public Result load(Path path) throws IOException {
+        CachedResults cached = cache.get(path, loader);
+        var stats = processor.process(cached.data);
+        var preview = renderer.render(cached.data);
+
+        return new Result(stats, preview, cached.fromCache, cached.data.path());
     }
 }
