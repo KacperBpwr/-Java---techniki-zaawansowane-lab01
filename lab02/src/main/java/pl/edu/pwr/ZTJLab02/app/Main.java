@@ -25,6 +25,4 @@ public class Main extends Application {
     }
 }
 
-// ma być otwarte na rozszerzenie zamknięte na modyfikacje w kontekście rozszerzania algorytmów. tylko jak?
-// czy można zrobić full automatic DI pod względem wyboru SOurce?
 
