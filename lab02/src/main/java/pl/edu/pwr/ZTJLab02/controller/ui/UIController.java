@@ -85,6 +85,19 @@ public class UIController {
         TreeItem<Path> root = scanner.scan(Path.of("data"));
         fileTree.setRoot(root);
 
+        fileTree.setCellFactory(tv -> new TreeCell<>() {
+            @Override
+            protected void updateItem(Path item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item.getFileName().toString());
+                }
+            }
+        });
+
         fileTree.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null && Files.isRegularFile(newVal.getValue())) {
 
