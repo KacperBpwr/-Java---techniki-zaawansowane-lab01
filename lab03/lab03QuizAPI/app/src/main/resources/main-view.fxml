@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioMenuItem?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="499.0" prefWidth="746.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.edu.pwr.ZTJLab03.UIController">
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+          <Menu mnemonicParsing="false" text="%menu.api">
+               <items>
+                  <RadioMenuItem fx:id="starWars" mnemonicParsing="false" text="StarWars">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="apiGroup" />
+                     </toggleGroup>
+                  </RadioMenuItem>
+                  <RadioMenuItem fx:id="transTat" mnemonicParsing="false" text="Transtat" toggleGroup="$apiGroup" />
+               </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="%menu.language">
+            <items>
+              <MenuItem mnemonicParsing="false" onAction="#setPolish" text="%menu.polish" />
+                  <MenuItem mnemonicParsing="false" onAction="#setEnglish" text="%menu.english" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+   <center>
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="questionLabel" alignment="CENTER" prefHeight="152.0" prefWidth="430.0" text="%label.question" textAlignment="CENTER" wrapText="true" />
+            <Separator prefHeight="48.0" prefWidth="746.0" />
+            <TextField fx:id="answerTextField" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="26.0" prefWidth="460.0" />
+            <Separator prefHeight="48.0" prefWidth="746.0" />
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Button fx:id="okButton" mnemonicParsing="false" onAction="#checkAnswer" text="%button.check" />
+                  <Separator orientation="VERTICAL" prefHeight="100.0" prefWidth="86.0" />
+                  <Button mnemonicParsing="false" onAction="#nextQuestion" text="%button.next" />
+               </children>
+            </HBox>
+            <Separator prefHeight="48.0" prefWidth="746.0" />
+            <Label fx:id="answer" text="%label.answer" />
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
