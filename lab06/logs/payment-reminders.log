@@ -1,0 +1,2 @@
+2026-04-20 21:47:00 WARN  paymentReminders - Monit platnosci: dataAplikacji=2026-04-20, orderId=1, clientId=2, klient=Jan Kowalski, terminPlatnosci=2026-04-30, kwota=340.00
+2026-04-21 15:58:19 WARN  paymentReminders - Monit platnosci: dataAplikacji=2026-04-23, orderId=2, clientId=2, klient=Jan Kowalski, terminPlatnosci=2026-04-30, kwota=36.00
